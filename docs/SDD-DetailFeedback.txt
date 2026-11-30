@@ -1,0 +1,172 @@
+
+Documentation Feedback ~ Deliverable #4
+Software Design Document ~ Detailed Design
+CMSI 4071 Fall 2024
+==========================================
+
+DETAILED CSC AND CSU DESCRIPTIONS:
+   Not Attempted.
+
+DETAILED CLASS DESCRIPTIONS:
+   Not done as a specific section; rather they are spread throughout
+   the document which is not really per the specification on the web
+   page description.
+
+DETAILED INTERFACE DESCRIPTIONS:
+   Strengths
+      Interface specifications are comprehensive.
+      Inputs and outputs are clearly defined.
+      Strong consistency with architecture.
+      Excellent separation of concerns.
+     Suggestions
+      Include interface diagrams for service interactions.
+      Add preconditions and postconditions where appropriate.
+   6.3.3.1 Notification Interfaces
+      Strengths
+         Clear payload definitions.
+         Good minimization of disclosed information.
+         Strong consistency with requirements.
+      Suggestions
+         Include sample payloads.
+   6.3.3.2 Dispatcher Interface
+      Strengths
+         Excellent retry definition.
+         Clear failure behavior.
+      Suggestions
+         Discuss production-scale retry alternatives briefly.
+   6.3.3.3 Channel Interfaces
+      Strengths
+         Simple abstraction.
+         Highly testable.
+      Suggestions
+         None of significance.
+   6.3.3.4 Authentication Interfaces
+      Strengths
+         Excellent security detail.
+         Strong timing-attack resistance.
+         Session design is clearly defined.
+      Suggestions
+         Include logout design once gap G-9 is resolved.
+   6.3.3.5 Authorization Interface
+      Strengths
+         Excellent decision table.
+         Easy to audit and verify.
+         Strong maintainability.
+      Suggestions
+         None of significance.
+   6.3.3.6 Audit Interface
+      Strengths
+         Excellent fail-closed behavior.
+         Strong consistency with architecture.
+      Suggestions
+         Clarify long-term audit-retention assumptions.
+   6.3.3.7 HTTP Controller Interfaces
+      Strengths
+         Strong controller pattern.
+         Consistent use of guardPhi.
+         Clear route ownership.
+      Suggestions
+        Include route-sequence diagrams.
+   6.3.3.8 Error Translation Interface
+      Strengths
+         Exception handling is clearly defined.
+         Status mappings are easy to verify.
+         Strong client support.
+      Suggestions
+         Consider documenting error codes for API consumers.
+
+DETAILED DATA STRUCTURE DESCRIPTIONS:
+   Strengths
+      Excellent record definitions.
+      Strong refinement of architectural entities.
+      Explicit constraints and defaults.
+      Includes canonical-key definitions.
+      Clearly identifies invariants.
+      Supports implementation directly.
+      Strong traceability to architectural entities.
+   Suggestions
+      Include a UML-style class or data-structure diagram.
+      Explicitly identify ownership of each structure by service.
+      Add examples for the more complex Schedule structure.
+   6.3.1.1 Record Definitions
+      Strengths
+         Comprehensive.
+         Constraints are clearly specified.
+         Consistent with the architecture data model.
+      Suggestions
+         A few fields such as refillReminderSentAt are discussed
+            later but not fully integrated into the structure
+            definitions.
+   6.3.1.2 Canonical Keys
+      Strengths
+         Excellent treatment of order-independent identifiers.
+         Removes ambiguity from interaction matching.
+      Suggestions
+         None of significance.
+
+DETAILED DESIGN DIAGRAMS:
+   Strengths
+      The design is already highly structured and diagram-ready.
+      Algorithm specifications are sufficiently detailed to support diagram generation.
+   Suggestions
+      The largest weakness of the detailed design is the relative lack of detailed-design diagrams.
+      Include:
+         - class diagrams for major records and services
+         - activity diagrams for scheduler execution
+         - sequence diagrams for medication creation, notification generation, and dose logging
+         - state diagrams for Dose_Event and Notification status lifecycles
+         - component-internal diagrams for authorization and audit processing
+      Add references from the textual design to each diagram.
+
+DATABASE DESIGN AND DESCRIPTION:
+
+
+
+----------------------------------------------
+OVERALL ASSESSMENT:
+   Category                          Points
+   CSC/CSU Descriptions:                0 of  2
+   Class Descriptions:                  2 of  3    [uses tables instead]
+   Interface Descriptions:              3 of  3
+   Data structure Descriptions:         1 of  1
+   Design diagrams:                     2 of  4    [uses tables instead]
+   Database design/descriptions:        2 of  2
+                                     ===========
+   Subtotal                            10 of 15
+   ------------------------------------------------------
+   Total Percentage:  10/15 = 67.67%
+
+Overall Assessment
+
+Overall Rating: Good Detailed SDD but missing required sections
+
+The detailed SDD is strong and is consistent with the architecture it refines
+    and expands nearly every architectural component into concrete data
+    structures, algorithms, interfaces, error-handling rules, persistence
+    structures, and verification strategies, and does so without collapsing
+    into implementation source code.
+
+The document's greatest strengths are traceability, algorithm specification
+   quality, explicit handling of edge cases, identification of known design
+   gaps, and strong linkage between detailed design elements and
+   architectural decisions.  The principal improvement opportunities are
+   greater use of diagrams, deeper treatment of Web Client internals, and
+   more complete specification of a few remaining incomplete features.
+
+The document demonstrates mature detailed-design thinking and provides a
+   strong refinement of the architecture.  The design is complete enough to
+   enable implementation while remaining focused on design rather than
+   source code.
+
+HOWEVER:
+There are missing sections, there are almost no diagrams, there are additional
+   sections that were not requested or specified on the web page guidelines,
+   and it is hard to tell where some of the parts are because the document
+   is so verbose.  The primary improvement opportunities are increased use
+   of detailed-design diagrams, completion of the documented gaps, several
+   small enhancements to interface specifications, and additional examples
+   for the most complex data structures and algorithms.
+
+Overall, this represents A-level detailed-design work and demonstrates
+   excellent consistency with the architecture, but due to the missing of
+   specific required sections can only be given a lower overall score.

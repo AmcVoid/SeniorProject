@@ -1,0 +1,223 @@
+
+Documentation Feedback ~ Deliverable #4
+Software Design Document ~ Architecture
+CMSI 4071 Fall 2026
+=======================================
+
+INTRODUCTION SECTION:
+   System objectives section
+      6.1.1 PURPOSE AND SCOPE
+         Strengths
+            Clearly defines system boundaries.
+            Strong emphasis on PHI handling.
+            Properly distinguishes architectural and detailed concerns.
+            Closely aligns with the requirements.
+         Suggestions
+            Briefly reference major quality attributes such as security,
+               maintainability, accessibility, and testability.
+      6.1.2 DESIGN GOALS AND RATIONALE
+         Strengths
+            One of the strongest sections in the document.
+            Clearly explains architectural priorities.
+            Connects design goals directly to requirements and project
+               risks.
+            Includes correctness, notifications, security, and accessibility.
+            Demonstrates architectural reasoning rather than implementation
+               discussion.
+         Suggestions
+            Add an explicit scalability goal.
+            Add a brief reliability and recovery objective.
+            Include discussion of operational maintainability.
+      6.1.3 RELATIONSHIP TO THE SRS COMPONENT BREAKDOWN
+         Strengths
+            Excellent inclusion.
+            Clearly explains refinement of SRS CSCs into design modules.
+            Improves traceability significantly.
+         Suggestions
+            None of significance.
+
+   Hardware, software, and human interfaces section
+      Strengths
+         Hardware, software, and human-interface information appears
+            throughout the architecture.
+         Relevant technologies and interfaces are described.
+      Suggestions
+         This major section is effectively missing as dedicated SDD section.
+         Create explicit subsections for:
+            - hardware interfaces
+            - software interfaces
+            - human interfaces
+         Consolidate execution-environment assumptions from later sections
+            into one architectural location.
+
+ARCHITECTURAL DESIGN SECTION:
+   Major software components section
+      Strengths
+         Responsibilities are clearly partitioned.
+         Components exhibit low coupling.
+         Component ownership is consistently defined.
+         Architectural abstraction remains appropriate.
+      Suggestions
+         Include a summary table listing all components, responsibilities,
+            dependencies, and interfaces.
+      PRESENTATION LAYER
+         Strengths
+            Strong requirements alignment.
+            Excellent accessibility treatment.
+            Proper separation from persistence and business logic.
+         Suggestions
+            Clarify client-side state-management strategy.
+      HTTP / CONTROLLER LAYER
+         Strengths
+            Properly thin-controller architecture.
+            Good separation of routing and domain logic.
+            Easy to maintain.
+         Suggestions
+            Clarify API-versioning assumptions.
+      AUTHENTICATION AND SESSION LAYER
+         Strengths
+            Strong responsibility definition.
+            Good security practices.
+            Well isolated from other business concerns.
+         Suggestions
+            Discuss session-expiration policies.
+            Clarify long-running-session behavior.
+      AUTHORIZATION POLICY LAYER
+         Strengths
+            Excellent single-point-of-control model.
+            Strong maintainability benefits.
+            Strong requirements traceability.
+         Suggestions
+            None of significance.
+      AUDIT LAYER
+         Strengths
+            Outstanding treatment of auditability.
+            Clear fail-closed behavior.
+            Strong compliance-oriented reasoning.
+         Suggestions
+            Clarify retention expectations for audit entries.
+      DOMAIN SERVICES LAYER
+         Strengths
+            Excellent separation from infrastructure.
+            Highly testable design.
+            Strong responsibility boundaries.
+            Good functional decomposition.
+         Suggestions
+            Briefly discuss service-to-service interaction constraints.
+      SCHEDULER / WORKER LAYER
+         Strengths
+            Very strong architectural design.
+            Strong support for timing requirements.
+            Good concurrency discussion.
+            Strong testability considerations.
+         Suggestions
+            Clarify behavior during prolonged outage or restart events.
+      NOTIFICATION DISPATCHER LAYER
+         Strengths
+            One of the strongest components.
+            Strong alignment with requirements.
+            Excellent retry and failure handling.
+            Good extensibility.
+         Suggestions
+            Discuss operational monitoring of failed notifications.
+      DATA LAYER
+         Strengths
+            Strong separation through repositories.
+            Testability benefits are clear.
+            Proper treatment of PHI protection.
+         Suggestions
+            Expand discussion of backup and recovery architecture.
+      COMPOSITION ROOT
+         Strengths
+            Excellent dependency-management approach.
+            Promotes low coupling.
+            Makes implementation selection explicit.
+         Suggestions
+            None of significance.
+
+   Major software interactions section
+      Strengths
+         Software interactions are documented throughout the architecture.
+         Request flow, notification flow, scheduler flow, and PHI-access
+            flow are clearly described.
+      Suggestions
+         Create a dedicated "Major Software Interactions" section to align
+            more closely with the prescribed SDD structure.
+         Include interaction tables summarizing participants,
+            responsibilities, and information exchanged.
+
+   Architectural design diagrams section
+      Strengths
+         Includes an architectural component diagram.
+         Includes textual workflow and lifecycle models.
+         Provides data-model architecture.
+         Diagrams align closely with the written design.
+      Suggestions
+         The diagram set is smaller than expected.
+         Additional diagrams would strengthen architectural coverage:
+         - use-case diagram
+         - deployment diagram
+         - sequence diagram
+         - activity or interaction diagram
+      DATA MODEL
+         Strengths
+            Strong architectural-level ER representation.
+            Good ownership boundaries.
+            Consistent with persistence requirements.
+            Useful invariants.
+         Suggestions
+            Consider cross-referencing entities back to CSC ownership.
+      DESIGN DECISIONS AND RATIONALE
+         Strengths
+            Exceptional section.
+            Demonstrates mature architectural thinking.
+            Clearly documents alternatives considered.
+            Connects architecture to risk management.
+            Strong justification for major design choices.
+         Suggestions
+            None of significance.
+
+OVERALL ASSESSMENT:
+   Category                            Points
+   -----------------------------       ------
+   INTRODUCTION:
+      System objectives                1 of 1
+      H/W, S/W, Human I/F              2 of 2
+
+   ARCHITECTURAL DESIGN SECTION:
+      Major software components        2 of 2
+      Major software interactions      2 of 2
+      Architectural design diagrams    3 of 3
+                                       ======
+                                           10
+   ------------------------------------------------------
+   Total Percentage:  10/10 = 100% which is an A-plus
+
+COMMENTS:
+Overall Rating: Exceptional Architectural SDD
+The architectural SDD is exceptionally strong and closely follows the
+   structure expected of an architectural-level Software Design Description.
+   It presents a coherent architecture, explicitly identifies major
+   architectural decisions, documents interfaces and responsibilities,
+   establishes clear boundaries among layers, and maintains unusually strong
+   traceability to requirements.
+The document's strongest characteristics are its disciplined separation of
+   concerns, consistent focus on architectural responsibilities rather than
+   algorithms, explicit security architecture, and strong treatment of
+   scheduler and notification workflows.
+This document demonstrates excellent architectural design practice.  It
+   exhibits strong decomposition and separation of concerns, provides
+   outstanding traceability, and consistently focuses on architectural
+   decisions rather than implementation details.
+The strongest sections are Design Goals and Rationale, Request Lifecycle for
+   PHI Access, CSC-to-Module Mapping, Scheduler/Worker Architecture,
+   Notification Dispatcher Architecture, and Design Decisions and Rationale.
+The primary improvement opportunities are structural rather than
+   architectural: add a dedicated Hardware/Software/Human Interfaces section,
+   include a fuller architectural diagram set, provide a dedicated Major
+   Software Interactions section, and expand discussion of deployment,
+   recovery, and operational concerns.
+
+Overall, this is an A-level architectural design document.
+
+Very nice work!
